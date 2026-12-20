@@ -8,3 +8,17 @@ Open B0_Roboflow.ipynb in Google Colab. Select a GPU and add ROBOFLOW_API_KEY un
 Use short authorized night clips. Outputs are silent with approximate frame times. Visual inspection cannot establish night recall or warning lead time. This is an offline research baseline. Keep credentials, footage, weights and executed notebook outputs out of Git.
 
 Cell 3 checks Roboflow access before export. If access fails, replace the private workspace key in Colab Secrets and retry that cell. Never paste keys into notebook code or commit executed outputs. Cell 7 saves baseline.json with split counts, class IDs, versions and GPU alongside training checkpoints in Drive.
+
+## Run B0 outside Colab
+
+Use Python 3.12 with PyTorch for your device, then install `ultralytics==8.4.250` and `pyyaml`. Extract QU Bumps v2 in YOLOv8 format into raw/ with data.yaml at its root.
+
+```bash
+python train_b0.py raw --device cpu --output runs
+# After interruption, keep the prepared dataset under runs/ and use the actual run folder.
+python train_b0.py raw --resume runs/B0/weights/last.pt --device cpu
+```
+
+Use --device 0 for a CUDA GPU. The default is 100 epochs with patience 20, 640 px input, batch 8 and seed 42. Each new run stores prepared data under the output directory. Keep that directory until training and validation finish. Record metrics from results.csv only after completed epochs.
+
+The initial v2 export contained 2,160 training images, 68 validation images and 34 test images. After exact deduplication, the prepared training split contained 1,844 images with 2,064 bump boxes. Validation contained 80 boxes and test contained 45. These counts describe the dataset, not detector performance.

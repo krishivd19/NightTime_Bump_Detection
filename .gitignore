@@ -1,0 +1,6 @@
+raw/
+runs/
+*.pt
+*.zip
+.env
+__pycache__/
