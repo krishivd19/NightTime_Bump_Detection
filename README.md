@@ -22,3 +22,9 @@ python train_b0.py raw --resume runs/B0/weights/last.pt --device cpu
 Use --device 0 for a CUDA GPU. The default is 100 epochs with patience 20, 640 px input, batch 8 and seed 42. Each new run stores prepared data under the output directory. Keep that directory until training and validation finish. Record metrics from results.csv only after completed epochs.
 
 The initial v2 export contained 2,160 training images, 68 validation images and 34 test images. After exact deduplication, the prepared training split contained 1,844 images with 2,064 bump boxes. Validation contained 80 boxes and test contained 45. These counts describe the dataset, not detector performance.
+
+## T4 progress monitoring
+
+The Colab notebook requests and verifies a T4. Run cells 1–7 to start a fresh 100-epoch job. Cell 7 disables early stopping for this run. Colab availability and session limits still apply. Drive receives progress.json after each validation. The standalone CPU script retains patience 20.
+
+Optional public reporting requires a short-lived fine-grained GitHub token restricted to this repository with Contents read/write, stored as B0_GITHUB_TOKEN in Colab Secrets. Review the code before enabling access and set PUBLISH = True in cell 7. The callback commits a run-specific JSON report to main at epoch 1 and every tenth epoch. It sends run ID, GPU name, epoch and validation metrics only. Revoke access after the run. Upload failures do not stop training.
