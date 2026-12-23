@@ -1,6 +1,7 @@
 raw/
 runs/
 *.pt
+!/best.pt
 *.zip
 .env
 __pycache__/
